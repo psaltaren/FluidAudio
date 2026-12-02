@@ -195,8 +195,14 @@ extension AsrManager {
                 // Fused frontend: preprocessor output already contains encoder features
                 encoderOutputProvider = preprocessorOutput
             }
-            let rawEncoderOutput = try extractFeatureValue(
-                from: encoderOutputProvider, key: "encoder", errorMessage: "Invalid encoder output")
+            let rawEncoderOutput: MLMultiArray
+            if let languagePrompt {
+                try Task.checkCancellation()
+                rawEncoderOutput = try await languagePrompt.apply(to: encoderOutputProvider, options: predictionOptions)
+            } else {
+                rawEncoderOutput = try extractFeatureValue(
+                    from: encoderOutputProvider, key: "encoder", errorMessage: "Invalid encoder output")
+            }
             let encoderLength = try extractFeatureValue(
                 from: encoderOutputProvider, key: "encoder_length",
                 errorMessage: "Invalid encoder output length")

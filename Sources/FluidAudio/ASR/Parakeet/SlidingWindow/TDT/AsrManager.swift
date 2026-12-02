@@ -13,6 +13,8 @@ public actor AsrManager {
     internal var encoderModel: MLModel?
     internal var decoderModel: MLModel?
     internal var jointModel: MLModel?
+    /// Written-standard prompt run on the encoder output of every window (see `AsrLanguagePrompt`).
+    internal var languagePrompt: AsrLanguagePrompt?
 
     /// The AsrModels instance if initialized with models
     internal var asrModels: AsrModels?
